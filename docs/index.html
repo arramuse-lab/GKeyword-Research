@@ -1,59 +1,3213 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GKeyword Research, Riset Kata Kunci Jerman dan Eropa</title>
+<title>GKeyword Research — German &amp; European Keyword Research</title>
 <style>
-body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:820px;margin:0 auto;padding:32px 20px;line-height:1.65;color:#1a1a1a;background:#fafafa}
-h1{font-size:1.9rem;line-height:1.25}h2{margin-top:2rem;font-size:1.25rem}
-code{background:#eee;padding:2px 6px;border-radius:4px;font-size:.92em}
-pre{background:#111;color:#f2f2f2;padding:16px;border-radius:8px;overflow-x:auto}
-pre code{background:none;color:inherit;padding:0}
-table{border-collapse:collapse;width:100%;margin:12px 0}th,td{border:1px solid #ddd;padding:8px;text-align:left;font-size:.95rem}
-.note{background:#fff8e1;border:1px solid #f0d48a;padding:12px 16px;border-radius:8px}
-a{color:#0b5cad}
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --surface-muted: #f8fafc;
+  --border: #d9e1eb;
+  --border-strong: #bcc8d8;
+  --text: #17212f;
+  --text-muted: #526176;
+  --primary: #1453b8;
+  --primary-hover: #0f4296;
+  --primary-soft: #eaf1fc;
+  --danger: #b42318;
+  --danger-hover: #911b12;
+  --danger-soft: #fef3f2;
+  --note-bg: #fff9e8;
+  --note-border: #ead28a;
+  --note-text: #5a4308;
+  --ok-bg: #ecfdf3;
+  --ok-border: #abefc6;
+  --ok-text: #067647;
+  --intent-trans-bg: #e8f5ee;
+  --intent-trans-fg: #14633a;
+  --intent-local-bg: #e7f3fb;
+  --intent-local-fg: #0c5488;
+  --intent-cons-bg: #f3ecfe;
+  --intent-cons-fg: #59259e;
+  --intent-info-bg: #fff4e5;
+  --intent-info-fg: #8c4b00;
+  --intent-gen-bg: #eef2f6;
+  --intent-gen-fg: #3e4c5e;
+  --radius: 10px;
+  --radius-sm: 6px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text);
+  background: var(--bg);
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 16px 56px;
+}
+
+.site-header {
+  margin-bottom: 20px;
+}
+
+.site-header h1 {
+  margin: 0 0 6px;
+  font-size: 1.75rem;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.site-header p {
+  margin: 0;
+  color: var(--text-muted);
+  max-width: 760px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+}
+
+.card-title {
+  margin: 0 0 14px;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.field {
+  margin-bottom: 14px;
+}
+
+.field label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+}
+
+.field-hint {
+  margin: 5px 0 0;
+  font-size: 0.83rem;
+  color: var(--text-muted);
+}
+
+input[type="text"],
+input[type="search"],
+select {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 12px;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input[type="text"]:focus,
+input[type="search"]:focus,
+select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(20, 83, 184, 0.14);
+}
+
+input:disabled,
+select:disabled {
+  background: var(--surface-muted);
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+.seed-examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.chip-btn {
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-muted);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  min-height: 32px;
+}
+
+.chip-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.chip-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.form-grid .field {
+  margin-bottom: 0;
+}
+
+.option-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  margin-bottom: 16px;
+}
+
+.checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary);
+  margin: 0;
+  cursor: pointer;
+}
+
+.plan-info {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 42px;
+  padding: 9px 18px;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.93rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+  text-decoration: none;
+}
+
+.btn-stop {
+  background: var(--surface);
+  color: var(--danger);
+  border-color: #e4b4b0;
+}
+
+.btn-stop:hover:not(:disabled) {
+  background: var(--danger-soft);
+  border-color: var(--danger);
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--surface-muted);
+  border-color: var(--text-muted);
+  text-decoration: none;
+}
+
+.btn-sm {
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: 0.86rem;
+}
+
+.form-message {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+}
+
+.form-message.error {
+  background: var(--danger-soft);
+  border: 1px solid #f2c0bc;
+  color: var(--danger);
+}
+
+.form-message.info {
+  background: var(--primary-soft);
+  border: 1px solid #c3d8f7;
+  color: #103a7d;
+}
+
+.progress-box {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.progress-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+}
+
+.progress-status {
+  font-weight: 600;
+}
+
+.progress-counter {
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-track {
+  width: 100%;
+  height: 10px;
+  background: #e6ecf3;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--primary);
+  border-radius: 999px;
+  transition: width 0.2s ease;
+}
+
+.progress-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.kp-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.file-input-wrap {
+  position: relative;
+  flex: 1 1 280px;
+}
+
+.file-input-wrap input[type="file"] {
+  width: 100%;
+  padding: 8px 10px;
+  font: inherit;
+  font-size: 0.88rem;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-muted);
+  cursor: pointer;
+}
+
+.kp-status {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+}
+
+.kp-status.ok {
+  background: var(--ok-bg);
+  border: 1px solid var(--ok-border);
+  color: var(--ok-text);
+}
+
+.kp-status.error {
+  background: var(--danger-soft);
+  border: 1px solid #f2c0bc;
+  color: var(--danger);
+}
+
+.kp-status.neutral {
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.results-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.trends-box {
+  flex: 1 1 420px;
+  padding: 14px 16px;
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.trends-box-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.trends-title {
+  font-weight: 600;
+  font-size: 0.93rem;
+}
+
+.trends-terms {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text);
+}
+
+.trends-note {
+  margin: 6px 0 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.export-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.export-hint {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.stat-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  background: var(--surface);
+  text-align: left;
+}
+
+.stat-card.clickable {
+  cursor: pointer;
+  font: inherit;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.stat-card.clickable:hover {
+  border-color: var(--primary);
+  background: var(--surface-muted);
+}
+
+.stat-card.active {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.stat-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 4px;
+}
+
+.stat-value {
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-sub {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+.note {
+  background: var(--note-bg);
+  border: 1px solid var(--note-border);
+  color: var(--note-text);
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  margin-bottom: 16px;
+}
+
+.table-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.filter-pill {
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 0.84rem;
+  cursor: pointer;
+  min-height: 34px;
+}
+
+.filter-pill:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.filter-pill.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.search-wrap {
+  flex: 0 1 260px;
+  min-width: 190px;
+}
+
+.search-wrap input[type="search"] {
+  min-height: 36px;
+  padding: 6px 11px;
+  font-size: 0.88rem;
+}
+
+.table-meta {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 820px;
+  font-size: 0.89rem;
+}
+
+.data-table th,
+.data-table td {
+  padding: 10px 11px;
+  border-bottom: 1px solid #e7edf4;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.data-table tbody tr:hover {
+  background: #f8fbff;
+}
+
+.data-table thead th {
+  background: var(--surface-muted);
+  border-bottom: 1px solid var(--border-strong);
+  padding: 0;
+  white-space: nowrap;
+}
+
+.sort-btn {
+  appearance: none;
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.84rem;
+  padding: 10px 11px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.sort-btn:hover {
+  background: #edf2f8;
+}
+
+.sort-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+
+.th-right .sort-btn {
+  justify-content: flex-end;
+}
+
+.sort-sub {
+  display: block;
+  font-weight: 400;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  line-height: 1.1;
+}
+
+.sort-label-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.sort-indicator {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  min-width: 11px;
+  text-align: center;
+}
+
+th[aria-sort="ascending"] .sort-indicator,
+th[aria-sort="descending"] .sort-indicator {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.kw-cell {
+  font-weight: 500;
+  min-width: 210px;
+  word-break: break-word;
+}
+
+.target-cell {
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.muted-dash {
+  color: #9aa7b8;
+}
+
+.intent-badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.79rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.intent-transactional {
+  background: var(--intent-trans-bg);
+  color: var(--intent-trans-fg);
+}
+
+.intent-local {
+  background: var(--intent-local-bg);
+  color: var(--intent-local-fg);
+}
+
+.intent-consideration {
+  background: var(--intent-cons-bg);
+  color: var(--intent-cons-fg);
+}
+
+.intent-informational {
+  background: var(--intent-info-bg);
+  color: var(--intent-info-fg);
+}
+
+.intent-general {
+  background: var(--intent-gen-bg);
+  color: var(--intent-gen-fg);
+}
+
+.table-footer {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.empty-state {
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.guide-section {
+  margin-top: 28px;
+}
+
+.guide-section h2 {
+  margin: 22px 0 10px;
+  font-size: 1.12rem;
+}
+
+.guide-section h2:first-child {
+  margin-top: 0;
+}
+
+.guide-section p {
+  margin: 0 0 12px;
+  color: var(--text);
+}
+
+.guide-table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 10px 0 16px;
+  font-size: 0.9rem;
+}
+
+.guide-table th,
+.guide-table td {
+  border: 1px solid var(--border);
+  padding: 8px 10px;
+  text-align: left;
+}
+
+.guide-table th {
+  background: var(--surface-muted);
+  font-weight: 600;
+}
+
+code {
+  background: #edf1f6;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+pre {
+  background: #17212f;
+  color: #f1f5f9;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  margin: 10px 0 14px;
+}
+
+pre code {
+  background: none;
+  color: inherit;
+  padding: 0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media (max-width: 760px) {
+  .page {
+    padding: 16px 12px 44px;
+  }
+
+  .card {
+    padding: 16px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .actions-row .btn {
+    flex: 1 1 140px;
+  }
+
+  .export-box {
+    width: 100%;
+    align-items: stretch;
+  }
+
+  .search-wrap {
+    flex: 1 1 100%;
+  }
+
+  .summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 </style>
 </head>
 <body>
-<h1>GKeyword Research</h1>
-<p>Script Python untuk riset kata kunci yang paling banyak dicari orang di region Jerman dan Eropa, tanpa API berbayar dan tanpa API key. Data awal diambil dari saran autocomplete Google Suggest sesuai negara dan bahasa, lalu dikelompokkan berdasarkan maksud pencarian dan diberi skor prioritas untuk SEO.</p>
+<main class="page">
+  <header class="site-header">
+    <h1>GKeyword Research</h1>
+    <p>Google Suggest keyword research tool for German and European markets running directly in your browser without an API key. Autocomplete suggestions are gathered for the selected country and language, grouped by search intent, and sorted by SEO priority score.</p>
+  </header>
 
-<h2>Fitur</h2>
-<ul>
-<li>Sembilan negara Eropa: DE, AT, CH, NL, FR, PL, IT, ES, GB, bahasa mengikuti negara.</li>
-<li>Ekspansi alfabet a sampai z, kata pemicu intent, tahun, dan musim.</li>
-<li>Lima kelas intent: transaksional, lokal, pertimbangan, informasional, umum, masing-masing dipetakan ke halaman target.</li>
-<li>Skor proksi dan skor prioritas 0 sampai 100, dilabeli jujur sebagai proksi, bukan volume asli.</li>
-<li>Rentang waktu 7 hari sampai 5 tahun, menghasilkan tautan Google Trends region terpilih untuk kata kunci teratas.</li>
-<li>Impor CSV Google Keyword Planner untuk menggabungkan volume dan CPC asli, tanpa angka tebakan.</li>
-<li>Output tabel terminal, ringkasan rekomendasi SEO, dan CSV 13 kolom.</li>
-<li>Self-test offline, hanya standard library Python 3.</li>
-</ul>
+  <section class="card" aria-labelledby="form-heading">
+    <h2 id="form-heading" class="card-title">Research settings</h2>
+    <form id="research-form" novalidate>
+      <div class="field">
+        <label for="seed-input">Seed keywords</label>
+        <input
+          type="text"
+          id="seed-input"
+          name="seeds"
+          placeholder="Enter one or more seed keywords separated by commas (e.g. heizung, wärmepumpe)"
+          autocomplete="off"
+          spellcheck="false"
+        >
+        <div class="seed-examples" aria-label="Example seed keywords">
+          <span>Quick examples:</span>
+          <button type="button" class="chip-btn" data-seed="heizung">heizung</button>
+          <button type="button" class="chip-btn" data-seed="wärmepumpe">wärmepumpe</button>
+          <button type="button" class="chip-btn" data-seed="kaminofen">kaminofen</button>
+        </div>
+      </div>
 
-<h2>Cara pakai</h2>
-<pre><code>python3 riset-kata-kunci-jerman.py "heizung" --negara DE --rentang 12m --out hasil.csv
-python3 riset-kata-kunci-jerman.py "wärmepumpe,kaminofen" --negara AT
-python3 riset-kata-kunci-jerman.py "heizung" --impor-kp keyword-planner.csv --out hasil.csv
-python3 riset-kata-kunci-jerman.py --self-test</code></pre>
+      <div class="form-grid">
+        <div class="field">
+          <label for="country-select">Target country</label>
+          <select id="country-select" name="country">
+            <option value="DE" selected>DE — Germany</option>
+            <option value="AT">AT — Austria</option>
+            <option value="CH">CH — Switzerland</option>
+            <option value="NL">NL — Netherlands</option>
+            <option value="FR">FR — France</option>
+            <option value="PL">PL — Poland</option>
+            <option value="IT">IT — Italy</option>
+            <option value="ES">ES — Spain</option>
+            <option value="GB">GB — United Kingdom</option>
+          </select>
+        </div>
 
-<h2>Intent dan halaman target</h2>
-<table>
-<tr><th>Intent</th><th>Contoh pemicu</th><th>Halaman target</th></tr>
-<tr><td>Transaksional</td><td>kaufen, preis, günstig</td><td>Halaman produk/harga</td></tr>
-<tr><td>Lokal</td><td>in der nähe</td><td>Halaman lokasi</td></tr>
-<tr><td>Pertimbangan</td><td>beste, test, vergleich, erfahrungen</td><td>Halaman perbandingan/review</td></tr>
-<tr><td>Informasional</td><td>wie, was, warum, anleitung</td><td>Artikel panduan</td></tr>
-<tr><td>Umum</td><td>lainnya</td><td>Halaman kategori/topik</td></tr>
-</table>
+        <div class="field">
+          <label for="language-select">Search language</label>
+          <select id="language-select" name="language">
+            <option value="de" selected>de — German</option>
+            <option value="en">en — English</option>
+            <option value="nl">nl — Dutch</option>
+            <option value="fr">fr — French</option>
+            <option value="pl">pl — Polish</option>
+            <option value="it">it — Italian</option>
+            <option value="es">es — Spanish</option>
+          </select>
+          <p class="field-hint">Follows the selected country automatically; can be changed manually.</p>
+        </div>
 
-<div class="note">
-<strong>Kejujuran data.</strong> Skor proksi berbasis sinyal autocomplete, bukan volume pencarian bulanan. Volume dan CPC asli hanya terisi bila kamu mengimpor CSV dari Google Keyword Planner. Tren naik turun dibaca manual dari tautan Google Trends yang dibuat script.
-</div>
+        <div class="field">
+          <label for="range-select">Trends time range</label>
+          <select id="range-select" name="range">
+            <option value="7d">7d — Past 7 days</option>
+            <option value="30d">30d — Past 30 days</option>
+            <option value="90d">90d — Past 90 days</option>
+            <option value="12m" selected>12m — Past 12 months</option>
+            <option value="5y">5y — Past 5 years</option>
+          </select>
+          <p class="field-hint">Used to build the Google Trends comparison link.</p>
+        </div>
+      </div>
 
-<h2>Strategi singkat</h2>
-<p>Tentukan satu negara dan bahasa, kumpulkan kata benih dalam bahasa setempat, kembangkan lewat script ini, validasi tren di Google Trends, validasi volume dan CPC di Keyword Planner, lalu prioritaskan intent bernilai uang. Satu intent satu halaman supaya tidak kanibalisasi, dan isi halaman dengan bukti pengalaman asli.</p>
+      <div class="option-row">
+        <label class="checkbox-label" for="alphabet-checkbox">
+          <input type="checkbox" id="alphabet-checkbox" checked>
+          <span>a–z alphabet expansion</span>
+        </label>
+        <span id="plan-info" class="plan-info">Enter a seed keyword to see the expansion query count.</span>
+      </div>
 
-<p>Dokumentasi lengkap ada di README repo ini.</p>
+      <div class="actions-row">
+        <button type="submit" id="btn-research" class="btn btn-primary">Research</button>
+        <button type="button" id="btn-stop" class="btn btn-stop" disabled>Stop</button>
+      </div>
+
+      <div id="form-message" class="form-message hidden" role="alert"></div>
+    </form>
+
+    <div id="progress-panel" class="progress-box hidden" aria-live="polite">
+      <div class="progress-header">
+        <span id="progress-status" class="progress-status">Preparing requests...</span>
+        <span id="progress-counter" class="progress-counter">0 / 0 queries</span>
+      </div>
+      <div class="progress-track" role="progressbar" id="progress-bar-aria" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+      <div class="progress-meta">
+        <span>Succeeded: <strong id="stat-succeeded">0</strong></span>
+        <span>Failed / timed out: <strong id="stat-failed">0</strong></span>
+        <span>Raw suggestions collected: <strong id="stat-raw">0</strong></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="kp-heading">
+    <h2 id="kp-heading" class="card-title">Import Google Keyword Planner CSV (optional)</h2>
+    <p class="field-hint" style="margin-top: -6px; margin-bottom: 12px;">
+      Upload a Google Keyword Planner CSV export to merge real monthly search volume and CPC ranges. Supports comma, semicolon, or tab delimiters with English, Indonesian, or German headers. Files are processed locally in your browser.
+    </p>
+    <div class="kp-row">
+      <div class="file-input-wrap">
+        <input
+          type="file"
+          id="kp-input"
+          accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values,text/plain"
+          aria-label="Select a Google Keyword Planner CSV file"
+        >
+      </div>
+      <button type="button" id="btn-clear-kp" class="btn btn-secondary btn-sm hidden">Remove imported data</button>
+    </div>
+    <div id="kp-status" class="kp-status neutral hidden" aria-live="polite"></div>
+  </section>
+
+  <section id="results-section" class="card hidden" aria-labelledby="results-heading">
+    <h2 id="results-heading" class="card-title">Keyword research results</h2>
+
+    <div class="results-toolbar">
+      <div class="trends-box">
+        <div class="trends-box-top">
+          <span class="trends-title" id="trends-title">Google Trends comparison (top 5)</span>
+          <a id="trends-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Open in Google Trends</a>
+        </div>
+        <p id="trends-terms" class="trends-terms"></p>
+        <p class="trends-note">Autocomplete has no historical data. Check rising or falling interest and seasonal patterns manually in the Google Trends chart.</p>
+      </div>
+
+      <div class="export-box">
+        <button type="button" id="btn-download-csv" class="btn btn-primary">Download full CSV (13 columns)</button>
+        <span id="download-info" class="export-hint">Includes all unique keywords found.</span>
+      </div>
+    </div>
+
+    <div id="summary-grid" class="summary-grid" aria-label="Keyword count summary"></div>
+
+    <div class="note">
+      <strong>Data honesty:</strong> <strong>Proxy Score (0–100)</strong> is calculated from appearance frequency, suggestion position, and intent weight in Google Suggest, and is <strong>not monthly search volume</strong>. Real volume and CPC columns are filled only from an imported Google Keyword Planner CSV file and are never estimated.
+    </div>
+
+    <div class="table-controls">
+      <div id="intent-filter-bar" class="filter-pills" role="group" aria-label="Filter by intent"></div>
+      <div class="search-wrap">
+        <input type="search" id="table-search-input" placeholder="Filter keywords..." aria-label="Filter keywords in table">
+      </div>
+    </div>
+
+    <div class="table-meta">
+      <span id="session-info"></span>
+      <span id="row-info"></span>
+    </div>
+
+    <div class="table-wrap">
+      <table class="data-table" id="results-table">
+        <thead>
+          <tr>
+            <th class="th-right" scope="col" data-col="priority_score" aria-sort="descending">
+              <button type="button" class="sort-btn" data-sort="priority_score">
+                <span>Priority Score</span>
+                <span class="sort-indicator" aria-hidden="true">↓</span>
+              </button>
+            </th>
+            <th class="th-right" scope="col" data-col="proxy_score" aria-sort="none">
+              <button type="button" class="sort-btn" data-sort="proxy_score">
+                <span class="sort-label-stack">
+                  <span>Proxy Score</span>
+                  <span class="sort-sub">not volume</span>
+                </span>
+                <span class="sort-indicator" aria-hidden="true">↕</span>
+              </button>
+            </th>
+            <th scope="col" data-col="intent" aria-sort="none">
+              <button type="button" class="sort-btn" data-sort="intent">
+                <span>Intent</span>
+                <span class="sort-indicator" aria-hidden="true">↕</span>
+              </button>
+            </th>
+            <th scope="col" data-col="keyword" aria-sort="none">
+              <button type="button" class="sort-btn" data-sort="keyword">
+                <span>Keyword</span>
+                <span class="sort-indicator" aria-hidden="true">↕</span>
+              </button>
+            </th>
+            <th class="th-right" scope="col" data-col="frequency" aria-sort="none">
+              <button type="button" class="sort-btn" data-sort="frequency">
+                <span>Frequency</span>
+                <span class="sort-indicator" aria-hidden="true">↕</span>
+              </button>
+            </th>
+            <th scope="col" data-col="target_page" aria-sort="none">
+              <button type="button" class="sort-btn" data-sort="target_page">
+                <span>Target Page</span>
+                <span class="sort-indicator" aria-hidden="true">↕</span>
+              </button>
+            </th>
+            <th class="th-right" scope="col" data-col="real_volume" aria-sort="none">
+              <button type="button" class="sort-btn" data-sort="real_volume">
+                <span>Real Volume</span>
+                <span class="sort-indicator" aria-hidden="true">↕</span>
+              </button>
+            </th>
+            <th class="th-right" scope="col" data-col="cpc" aria-sort="none">
+              <button type="button" class="sort-btn" data-sort="cpc">
+                <span>CPC (Low–High)</span>
+                <span class="sort-indicator" aria-hidden="true">↕</span>
+              </button>
+            </th>
+          </tr>
+        </thead>
+        <tbody id="results-tbody"></tbody>
+      </table>
+    </div>
+
+    <div class="table-footer">
+      <span id="row-limit-info" class="field-hint" style="margin: 0;"></span>
+      <button type="button" id="btn-show-all" class="btn btn-secondary btn-sm hidden">Show all</button>
+    </div>
+  </section>
+
+  <section class="card guide-section" aria-labelledby="guide-heading">
+    <h2 id="guide-heading">Intent and target pages</h2>
+    <p>Each keyword suggestion is classified using whole-word boundaries in priority order: transactional, local, consideration, informational, then general.</p>
+    <div class="table-wrap" style="margin-bottom: 16px;">
+      <table class="guide-table" style="margin: 0;">
+        <thead>
+          <tr>
+            <th>Intent</th>
+            <th>Example triggers</th>
+            <th>Target page</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Transactional</td>
+            <td>kaufen, preis, günstig, bestellen, shop, buy, price, cheap</td>
+            <td>product/pricing page</td>
+          </tr>
+          <tr>
+            <td>Local</td>
+            <td>in der nähe, near me</td>
+            <td>location page</td>
+          </tr>
+          <tr>
+            <td>Consideration</td>
+            <td>beste, test, vergleich, erfahrungen, bewertung, review, vs</td>
+            <td>comparison/review page</td>
+          </tr>
+          <tr>
+            <td>Informational</td>
+            <td>wie, was, warum, anleitung, erklärung, how, what, why, guide</td>
+            <td>guide article</td>
+          </tr>
+          <tr>
+            <td>General</td>
+            <td>all other keywords</td>
+            <td>category/topic page</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      <strong>Data honesty.</strong> The proxy score reflects Google Suggest autocomplete signals rather than monthly search volume. Real volume and CPC appear only when you import a CSV export from Google Keyword Planner. Check upward or downward trend direction manually using the Google Trends link generated on this page.
+    </div>
+
+    <h2>Brief SEO workflow</h2>
+    <p>Choose one country and language, gather seed keywords in the local language, expand them here, verify trend direction in Google Trends, check real volume and CPC in Keyword Planner, and start with commercial intent. Assign one intent per page to avoid cannibalization, and back up each page with first-hand experience such as original test photos, real measurements, and local pricing or shipping details.</p>
+
+    <h2>Python CLI version</h2>
+    <p>The intent rules, proxy score, priority score, Keyword Planner parser, and 13-column CSV schema on this page match the Python script <code>keyword-research-germany.py</code> in this repository:</p>
+    <pre><code>python3 keyword-research-germany.py "heizung" --country DE --range 12m --out results.csv
+python3 keyword-research-germany.py "wärmepumpe,kaminofen" --country AT
+python3 keyword-research-germany.py "heizung" --import-kp keyword-planner.csv --out results.csv
+python3 keyword-research-germany.py --self-test</code></pre>
+    <p>Full documentation is available in <code>README.md</code> in this repository.</p>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  // ==========================================================================
+  // Core constants (consistent with keyword-research-germany.py)
+  // ==========================================================================
+  const SUGGEST_ENDPOINT = "https://suggestqueries.google.com/complete/search";
+  const TRENDS_ENDPOINT = "https://trends.google.com/trends/explore";
+  const REQUEST_TIMEOUT_MS = 8000;
+  const MIN_DELAY_MS = 150;
+  const MAX_DELAY_MS = 300;
+  const MAX_CONCURRENT = 4;
+  const INITIAL_DISPLAY_LIMIT = 200;
+  const MAX_TRENDS_KEYWORDS = 5;
+  const DEFAULT_TIME_RANGE = "12m";
+
+  const TRENDS_RANGE_MAP = {
+    "7d": "now 7-d",
+    "30d": "today 1-m",
+    "90d": "today 3-m",
+    "12m": "today 12-m",
+    "5y": "today 5-y"
+  };
+
+  const COUNTRY_DEFAULT_LANGUAGE = {
+    DE: "de",
+    AT: "de",
+    CH: "de",
+    NL: "nl",
+    FR: "fr",
+    PL: "pl",
+    IT: "it",
+    ES: "es",
+    GB: "en"
+  };
+
+  const FREQUENCY_SCORE_WEIGHT = 0.45;
+  const POSITION_SCORE_WEIGHT = 0.25;
+  const INTENT_SCORE_WEIGHT = 0.30;
+
+  const INTENT_WEIGHTS = {
+    transactional: 1.00,
+    local: 0.85,
+    consideration: 0.70,
+    informational: 0.45,
+    general: 0.25
+  };
+
+  const INTENT_ORDER = [
+    "transactional",
+    "local",
+    "consideration",
+    "informational",
+    "general"
+  ];
+
+  const INTENT_LABELS = {
+    transactional: "Transactional",
+    local: "Local",
+    consideration: "Consideration",
+    informational: "Informational",
+    general: "General"
+  };
+
+  const INTENT_TARGET_PAGE = {
+    transactional: "product/pricing page",
+    consideration: "comparison/review page",
+    informational: "guide article",
+    local: "location page",
+    general: "category/topic page"
+  };
+
+  const MAX_REF_SUGGESTION_POSITION = 10;
+  const MIN_REF_FREQUENCY = 5;
+
+  const MIN_REF_VOLUME = 1000.0;
+  const LONG_TAIL_WORD_THRESHOLD = 3;
+  const LONG_TAIL_SHORT_FACTOR = 0.75;
+  const LONG_TAIL_MEDIUM_FACTOR = 1.00;
+  const LONG_TAIL_LONG_FACTOR = 1.20;
+  const PRIORITY_NORMALIZATION_FACTOR = 1.00 * LONG_TAIL_LONG_FACTOR;
+
+  const DATA_SOURCE_PROXY = "proxy";
+  const DATA_SOURCE_KP = "keyword-planner";
+  const KP_CSV_CANDIDATE_DELIMITERS = ["\t", ";", ","];
+
+  const DE_PREFIX_TRIGGERS = [
+    "wie",
+    "was",
+    "warum",
+    "wo",
+    "wann",
+    "welche",
+    "beste",
+    "besten"
+  ];
+  const DE_SUFFIX_TRIGGERS = [
+    "kaufen",
+    "preis",
+    "günstig",
+    "test",
+    "vergleich",
+    "erfahrungen",
+    "bewertung",
+    "anleitung",
+    "in der nähe"
+  ];
+  const DE_SEASON_TRIGGERS = ["im winter", "im sommer"];
+
+  const EN_PREFIX_TRIGGERS = ["how", "what", "why", "best", "buy", "cheap"];
+  const EN_SUFFIX_TRIGGERS = ["price", "review", "vs", "near me"];
+
+  const ALPHABET = "abcdefghijklmnopqrstuvwxyz".split("");
+
+  // Unicode-aware word boundaries (equivalent to Python 3 \b for German ä/ö/ü/ß)
+  const TRANSACTIONAL_PATTERN =
+    /(?:^|[^\p{L}\p{N}_])(?:kaufen|preis(?:e|en|liste|vergleich|wert)?|bestellen|(?:online-?|web-?)?shops?|angebot(?:e|en)?|(?:günstig|guenstig)(?:e|er|es|en|ste|sten)?|rabatt(?:e|en|code|codes|aktion)?|buy|prices?|cheap(?:er|est)?|orders?|deals?)(?=$|[^\p{L}\p{N}_])/iu;
+
+  const LOCAL_PATTERN =
+    /(?:^|[^\p{L}\p{N}_])(?:in\s+(?:der|meiner)\s+(?:nähe|naehe)|near\s+me)(?=$|[^\p{L}\p{N}_])/iu;
+
+  const CONSIDERATION_PATTERN =
+    /(?:^|[^\p{L}\p{N}_])(?:best(?:e[rns]?)?|test(?:s|bericht(?:e)?|sieger)?|produkttest(?:s)?|warentest|vergleich(?:e|en|stest)?|erfahrung(?:en|sbericht(?:e)?)?|bewertung(?:en)?|reviews?|vs|alternative[ns]?)(?=$|[^\p{L}\p{N}_])/iu;
+
+  const INFORMATIONAL_PATTERN =
+    /(?:^|[^\p{L}\p{N}_])(?:wie|was|warum|[a-zäöüß]*anleitung(?:en)?|(?:erklärung|erklaerung)(?:en)?|how|what|why|guides?)(?=$|[^\p{L}\p{N}_])/iu;
+
+  const CSV_COLUMNS = [
+    "keyword",
+    "intent",
+    "proxy_score",
+    "frequency",
+    "avg_position",
+    "seed_keyword",
+    "real_volume",
+    "cpc_low",
+    "cpc_high",
+    "data_source",
+    "target_page",
+    "priority_score",
+    "trends_link"
+  ];
+
+  // Keyword Planner header dictionaries (EN / ID / DE)
+  const KP_KEYWORD_COLUMNS = new Set([
+    "keyword",
+    "keywords",
+    "kata kunci",
+    "suchbegriff",
+    "suchbegriffe",
+    "search term",
+    "search terms",
+    "istilah penelusuran"
+  ]);
+
+  const KP_VOLUME_COLUMNS = new Set([
+    "avg monthly searches",
+    "average monthly searches",
+    "monthly searches",
+    "search volume",
+    "rata rata penelusuran bulanan",
+    "rata rata pencarian bulanan",
+    "volume penelusuran",
+    "volume pencarian",
+    "durchschnittliche monatliche suchanfragen",
+    "durchschn suchanfragen pro monat",
+    "suchanfragen pro monat",
+    "monatliche suchanfragen",
+    "suchvolumen"
+  ]);
+
+  const KP_CPC_LOW_COLUMNS = new Set([
+    "top of page bid low range",
+    "cpc low",
+    "low cpc",
+    "cpc rendah",
+    "cpc niedrig",
+    "tawaran bagian atas halaman rentang rendah",
+    "bid bagian atas halaman rentang rendah",
+    "tawaran di bagian atas halaman rentang rendah",
+    "tawaran halaman atas rentang rendah",
+    "gebot für obere positionen niedriger bereich",
+    "gebot fuer obere positionen niedriger bereich",
+    "gebot für obere positionen auf der seite niedriger bereich",
+    "gebot fuer obere positionen auf der seite niedriger bereich",
+    "gebot für obere positionen unterer bereich",
+    "gebot fuer obere positionen unterer bereich",
+    "gebot für seite oben niedriger bereich",
+    "gebot fuer seite oben niedriger bereich"
+  ]);
+
+  const KP_CPC_HIGH_COLUMNS = new Set([
+    "top of page bid high range",
+    "cpc high",
+    "high cpc",
+    "cpc tinggi",
+    "cpc hoch",
+    "tawaran bagian atas halaman rentang tinggi",
+    "bid bagian atas halaman rentang tinggi",
+    "tawaran di bagian atas halaman rentang tinggi",
+    "tawaran halaman atas rentang tinggi",
+    "gebot für obere positionen hoher bereich",
+    "gebot fuer obere positionen hoher bereich",
+    "gebot für obere positionen auf der seite hoher bereich",
+    "gebot fuer obere positionen auf der seite hoher bereich",
+    "gebot für obere positionen oberer bereich",
+    "gebot fuer obere positionen oberer bereich",
+    "gebot für seite oben hoher bereich",
+    "gebot fuer seite oben hoher bereich"
+  ]);
+
+  const KP_EMPTY_MARKERS = new Set([
+    "",
+    "-",
+    "--",
+    "---",
+    "—",
+    "–",
+    "n/a",
+    "na",
+    "null",
+    "none"
+  ]);
+
+  const KP_TOP_BID_PATTERN =
+    /(?:top of page bid|bagian atas halaman|halaman atas|gebot (?:für|fuer) (?:obere position|seite oben))/i;
+  const KP_LOW_RANGE_PATTERN =
+    /(?:^|[^\p{L}\p{N}_])(?:low|rendah|niedrig\p{L}*|unterer?)(?=$|[^\p{L}\p{N}_])/iu;
+  const KP_HIGH_RANGE_PATTERN =
+    /(?:^|[^\p{L}\p{N}_])(?:high|tinggi|hoch|hoh\p{L}*|oberer)(?=$|[^\p{L}\p{N}_])/iu;
+
+  // ==========================================================================
+  // Pure functions for keyword processing, scoring, Trends, and KP CSV parsing
+  // ==========================================================================
+  function clamp(value, min, max) {
+    return Math.max(min, Math.min(max, value));
+  }
+
+  function roundDecimal(value, digits) {
+    const factor = Math.pow(10, digits);
+    return Math.round((value + Number.EPSILON) * factor) / factor;
+  }
+
+  function normalizeKeyword(text) {
+    return String(text || "").trim().replace(/\s+/g, " ").toLowerCase();
+  }
+
+  function primaryLanguageCode(language) {
+    return String(language || "").trim().toLowerCase().split("-")[0].split("_")[0];
+  }
+
+  function classifyIntent(keyword) {
+    const text = normalizeKeyword(keyword);
+    if (TRANSACTIONAL_PATTERN.test(text)) return "transactional";
+    if (LOCAL_PATTERN.test(text)) return "local";
+    if (CONSIDERATION_PATTERN.test(text)) return "consideration";
+    if (INFORMATIONAL_PATTERN.test(text)) return "informational";
+    return "general";
+  }
+
+  function resolveTargetPage(intent) {
+    return INTENT_TARGET_PAGE[intent] || INTENT_TARGET_PAGE.general;
+  }
+
+  function countWords(keyword) {
+    const text = normalizeKeyword(keyword);
+    return text ? text.split(" ").length : 0;
+  }
+
+  function longTailFactor(keyword) {
+    const wordCount = countWords(keyword);
+    if (wordCount >= LONG_TAIL_WORD_THRESHOLD) return LONG_TAIL_LONG_FACTOR;
+    if (wordCount <= 1) return LONG_TAIL_SHORT_FACTOR;
+    return LONG_TAIL_MEDIUM_FACTOR;
+  }
+
+  function calculateProxyScore(frequency, maxFrequency, avgPosition, intent) {
+    let frequencyScore = 0.0;
+    if (frequency > 0) {
+      const maxScale = Math.max(maxFrequency, MIN_REF_FREQUENCY, frequency);
+      frequencyScore = clamp(Math.log1p(frequency) / Math.log1p(maxScale), 0.0, 1.0);
+    }
+
+    const safePosition = Math.max(1.0, Number(avgPosition) || 1.0);
+    const positionScore = clamp(
+      (MAX_REF_SUGGESTION_POSITION - safePosition + 1.0) / MAX_REF_SUGGESTION_POSITION,
+      0.0,
+      1.0
+    );
+
+    const intentScore =
+      Object.prototype.hasOwnProperty.call(INTENT_WEIGHTS, intent)
+        ? INTENT_WEIGHTS[intent]
+        : INTENT_WEIGHTS.general;
+
+    const rawScore =
+      100.0 *
+      (FREQUENCY_SCORE_WEIGHT * frequencyScore +
+        POSITION_SCORE_WEIGHT * positionScore +
+        INTENT_SCORE_WEIGHT * intentScore);
+
+    return roundDecimal(clamp(rawScore, 0.0, 100.0), 1);
+  }
+
+  function normalizeRealVolume(numericVolume, maxVolume) {
+    if (numericVolume <= 0) return 0.0;
+    const maxScale = Math.max(maxVolume, MIN_REF_VOLUME, numericVolume);
+    const score = 100.0 * (Math.log1p(numericVolume) / Math.log1p(maxScale));
+    return clamp(score, 0.0, 100.0);
+  }
+
+  function calculatePriorityScore(baseScore, intent, keyword) {
+    const safeBase = clamp(Number(baseScore) || 0.0, 0.0, 100.0);
+    const intentWeight =
+      Object.prototype.hasOwnProperty.call(INTENT_WEIGHTS, intent)
+        ? INTENT_WEIGHTS[intent]
+        : INTENT_WEIGHTS.general;
+    const ltFactor = longTailFactor(keyword);
+    const rawScore = (safeBase * intentWeight * ltFactor) / PRIORITY_NORMALIZATION_FACTOR;
+    return roundDecimal(clamp(rawScore, 0.0, 100.0), 1);
+  }
+
+  function buildYearTriggers(referenceYear) {
+    const year =
+      typeof referenceYear === "number" && Number.isFinite(referenceYear)
+        ? referenceYear
+        : new Date().getFullYear();
+    return [String(year), String(year + 1)];
+  }
+
+  function parseSeedKeywords(inputText) {
+    const results = [];
+    const seen = new Set();
+    const parts = String(inputText || "").split(",");
+    for (let i = 0; i < parts.length; i++) {
+      const seed = parts[i].trim().replace(/\s+/g, " ");
+      const key = seed.toLowerCase();
+      if (seed && !seen.has(key)) {
+        seen.add(key);
+        results.push(seed);
+      }
+    }
+    return results;
+  }
+
+  function buildQueryList(seedList, language, noAlphabet, referenceYear) {
+    const queryList = [];
+    const seen = new Set();
+
+    function addQuery(text, originSeed) {
+      const cleaned = String(text || "").trim().replace(/\s+/g, " ");
+      const key = cleaned.toLowerCase();
+      if (cleaned && !seen.has(key)) {
+        seen.add(key);
+        queryList.push({ query: cleaned, seedKeyword: originSeed });
+      }
+    }
+
+    const primaryLang = primaryLanguageCode(language || "de");
+    let prefixTriggers = [];
+    let suffixTriggers = [];
+    let seasonTriggers = [];
+
+    if (primaryLang === "de") {
+      prefixTriggers = DE_PREFIX_TRIGGERS;
+      suffixTriggers = DE_SUFFIX_TRIGGERS;
+      seasonTriggers = DE_SEASON_TRIGGERS;
+    } else if (primaryLang === "en") {
+      prefixTriggers = EN_PREFIX_TRIGGERS;
+      suffixTriggers = EN_SUFFIX_TRIGGERS;
+    }
+
+    const yearTriggers = buildYearTriggers(referenceYear);
+
+    for (let i = 0; i < seedList.length; i++) {
+      const cleanSeed = String(seedList[i] || "").trim().replace(/\s+/g, " ");
+      if (!cleanSeed) continue;
+      const seedTokens = new Set(cleanSeed.toLowerCase().split(" "));
+
+      addQuery(cleanSeed, cleanSeed);
+
+      if (!noAlphabet) {
+        for (let a = 0; a < ALPHABET.length; a++) {
+          addQuery(cleanSeed + " " + ALPHABET[a], cleanSeed);
+        }
+      }
+
+      for (let p = 0; p < prefixTriggers.length; p++) {
+        addQuery(prefixTriggers[p] + " " + cleanSeed, cleanSeed);
+      }
+
+      for (let s = 0; s < suffixTriggers.length; s++) {
+        addQuery(cleanSeed + " " + suffixTriggers[s], cleanSeed);
+      }
+
+      for (let t = 0; t < yearTriggers.length; t++) {
+        if (!seedTokens.has(yearTriggers[t])) {
+          addQuery(cleanSeed + " " + yearTriggers[t], cleanSeed);
+        }
+      }
+
+      for (let m = 0; m < seasonTriggers.length; m++) {
+        addQuery(cleanSeed + " " + seasonTriggers[m], cleanSeed);
+      }
+    }
+
+    return queryList;
+  }
+
+  function trendsDateParam(timeRange) {
+    const code = String(timeRange || DEFAULT_TIME_RANGE).trim().toLowerCase();
+    return TRENDS_RANGE_MAP[code] || TRENDS_RANGE_MAP[DEFAULT_TIME_RANGE];
+  }
+
+  function buildTrendsLink(keywordList, country, timeRange, maxKeywords) {
+    const countryCode = String(country || "DE").trim().toUpperCase();
+    const dateParam = trendsDateParam(timeRange);
+    const limit = Math.max(1, parseInt(maxKeywords, 10) || MAX_TRENDS_KEYWORDS);
+    const selected = [];
+    const seen = new Set();
+
+    for (let i = 0; i < keywordList.length; i++) {
+      const cleaned = String(keywordList[i] || "")
+        .replace(/,/g, " ")
+        .trim()
+        .replace(/\s+/g, " ");
+      const key = cleaned.toLowerCase();
+      if (cleaned && !seen.has(key)) {
+        seen.add(key);
+        selected.push(cleaned);
+        if (selected.length >= limit) break;
+      }
+    }
+
+    if (selected.length === 0) return "";
+
+    const query =
+      "geo=" +
+      encodeURIComponent(countryCode) +
+      "&date=" +
+      encodeURIComponent(dateParam) +
+      "&q=" +
+      encodeURIComponent(selected.join(","));
+    return TRENDS_ENDPOINT + "?" + query;
+  }
+
+  function normalizeColumnName(name) {
+    const cleaned = String(name || "").replace(/\ufeff/g, "").trim().toLowerCase();
+    return cleaned.replace(/[^\p{L}\p{N}_]+/gu, " ").trim();
+  }
+
+  function identifyColumnRole(columnName) {
+    const norm = normalizeColumnName(columnName);
+    if (!norm) return null;
+    if (KP_KEYWORD_COLUMNS.has(norm)) return "keyword";
+    if (KP_VOLUME_COLUMNS.has(norm)) return "volume";
+    if (KP_CPC_LOW_COLUMNS.has(norm)) return "cpc_low";
+    if (KP_CPC_HIGH_COLUMNS.has(norm)) return "cpc_high";
+
+    if (
+      norm.indexOf("monthly search") !== -1 ||
+      norm.indexOf("penelusuran bulanan") !== -1 ||
+      norm.indexOf("pencarian bulanan") !== -1 ||
+      (norm.indexOf("suchanfragen") !== -1 &&
+        (norm.indexOf("monat") !== -1 || norm.indexOf("durchschn") !== -1))
+    ) {
+      return "volume";
+    }
+
+    if (KP_TOP_BID_PATTERN.test(norm)) {
+      if (KP_LOW_RANGE_PATTERN.test(norm)) return "cpc_low";
+      if (KP_HIGH_RANGE_PATTERN.test(norm)) return "cpc_high";
+    }
+
+    return null;
+  }
+
+  function isEmptyKpValue(text) {
+    const cleaned = String(text || "")
+      .replace(/\ufeff/g, "")
+      .replace(/\xa0/g, " ")
+      .trim()
+      .toLowerCase();
+    return KP_EMPTY_MARKERS.has(cleaned);
+  }
+
+  function parseFlexibleDecimal(numberText, threeDigitAlwaysThousands) {
+    let s = String(numberText || "").trim().replace(/\s+/g, "");
+    if (!s) return null;
+
+    const hasDot = s.indexOf(".") !== -1;
+    const hasComma = s.indexOf(",") !== -1;
+
+    if (hasDot && hasComma) {
+      if (s.lastIndexOf(",") > s.lastIndexOf(".")) {
+        s = s.replace(/\./g, "").replace(/,/g, ".");
+      } else {
+        s = s.replace(/,/g, "");
+      }
+    } else if (hasComma) {
+      const commaCount = (s.match(/,/g) || []).length;
+      if (commaCount > 1) {
+        s = s.replace(/,/g, "");
+      } else {
+        const parts = s.split(",");
+        const left = parts[0];
+        const right = parts[1];
+        if (threeDigitAlwaysThousands && right.length === 3 && left && left !== "0") {
+          s = left + right;
+        } else {
+          s = left + "." + right;
+        }
+      }
+    } else if (hasDot) {
+      const dotCount = (s.match(/\./g) || []).length;
+      if (dotCount > 1) {
+        s = s.replace(/\./g, "");
+      } else {
+        const parts = s.split(".");
+        const left = parts[0];
+        const right = parts[1];
+        if (threeDigitAlwaysThousands && right.length === 3 && left && left !== "0") {
+          s = left + right;
+        } else {
+          s = left + "." + right;
+        }
+      }
+    }
+
+    if (!/^[+-]?\d+(?:\.\d+)?$/.test(s)) return null;
+    const value = Number(s);
+    return Number.isFinite(value) ? value : null;
+  }
+
+  function parseVolumeUnit(token) {
+    const cleaned = String(token || "").replace(/\xa0/g, " ").trim();
+    const match = /^([0-9][0-9.,\s]*)\s*(k|tsd\.?|rb|ribu|m|mio\.?|jt|juta)?$/i.exec(cleaned);
+    if (!match) return null;
+
+    const numberPart = match[1].trim();
+    const suffix = (match[2] || "").toLowerCase().replace(/\.+$/, "");
+
+    let multiplier = 1.0;
+    if (suffix === "k" || suffix === "tsd" || suffix === "rb" || suffix === "ribu") {
+      multiplier = 1000.0;
+    } else if (suffix === "m" || suffix === "mio" || suffix === "jt" || suffix === "juta") {
+      multiplier = 1000000.0;
+    }
+
+    const value = parseFlexibleDecimal(numberPart, multiplier === 1.0);
+    if (value === null || value < 0) return null;
+    return value * multiplier;
+  }
+
+  function parseKpVolume(rawValue) {
+    if (isEmptyKpValue(rawValue)) {
+      return { realVolume: "", numericVolume: null };
+    }
+
+    const cleaned = String(rawValue || "")
+      .replace(/\xa0/g, " ")
+      .trim()
+      .replace(/\s+/g, " ");
+
+    const rangeMatch = /\s*(?:[–—-]|(?:\b(?:to|bis|sampai)\b))\s*/i.exec(cleaned);
+    if (rangeMatch) {
+      const left = cleaned.slice(0, rangeMatch.index).trim();
+      const right = cleaned.slice(rangeMatch.index + rangeMatch[0].length).trim();
+      if (left && right) {
+        const low = parseVolumeUnit(left);
+        const high = parseVolumeUnit(right);
+        if (low !== null && high !== null) {
+          const rangeText = left + " - " + right;
+          const numeric =
+            low > 0 && high > 0 ? Math.sqrt(low * high) : (low + high) / 2.0;
+          return { realVolume: rangeText, numericVolume: numeric };
+        }
+      }
+    }
+
+    const singleValue = parseVolumeUnit(cleaned);
+    if (singleValue === null) {
+      return { realVolume: "", numericVolume: null };
+    }
+
+    const rounded = Math.round(singleValue);
+    return { realVolume: String(rounded), numericVolume: rounded };
+  }
+
+  function parseKpCpc(rawValue) {
+    if (isEmptyKpValue(rawValue)) return "";
+
+    const cleaned = String(rawValue || "").replace(/\xa0/g, " ").trim();
+    const match = /-?\d[\d.,\s]*\d|-?\d/.exec(cleaned);
+    if (!match) return "";
+
+    const token = match[0].trim();
+    if (token.charAt(0) === "-") return "";
+
+    const value = parseFlexibleDecimal(token, true);
+    if (value === null || value < 0) return "";
+    return value.toFixed(2);
+  }
+
+  function parseCsvWithDelimiter(text, delimiter) {
+    const rows = [];
+    let row = [];
+    let cell = "";
+    let inQuotes = false;
+    let i = 0;
+    const length = text.length;
+
+    while (i < length) {
+      const ch = text[i];
+      if (inQuotes) {
+        if (ch === '"') {
+          if (i + 1 < length && text[i + 1] === '"') {
+            cell += '"';
+            i += 2;
+          } else {
+            inQuotes = false;
+            i += 1;
+          }
+        } else {
+          cell += ch;
+          i += 1;
+        }
+      } else if (ch === '"' && cell.length === 0) {
+        inQuotes = true;
+        i += 1;
+      } else if (ch === delimiter) {
+        row.push(cell);
+        cell = "";
+        i += 1;
+      } else if (ch === "\r" || ch === "\n") {
+        row.push(cell);
+        rows.push(row);
+        row = [];
+        cell = "";
+        if (ch === "\r" && i + 1 < length && text[i + 1] === "\n") {
+          i += 2;
+        } else {
+          i += 1;
+        }
+      } else {
+        cell += ch;
+        i += 1;
+      }
+    }
+
+    if (cell.length > 0 || row.length > 0) {
+      row.push(cell);
+      rows.push(row);
+    }
+
+    return rows;
+  }
+
+  function compareHeaderRank(a, b) {
+    for (let i = 0; i < 3; i++) {
+      if (a[i] !== b[i]) return a[i] - b[i];
+    }
+    return 0;
+  }
+
+  function detectKpCsvHeader(lines, maxScanLines) {
+    const scanLimit = maxScanLines || 50;
+    let best = null;
+    let nonEmptyScanned = 0;
+
+    for (let index = 0; index < lines.length; index++) {
+      const line = lines[index];
+      if (!line.trim()) continue;
+      nonEmptyScanned += 1;
+      if (nonEmptyScanned > scanLimit) break;
+
+      for (let d = 0; d < KP_CSV_CANDIDATE_DELIMITERS.length; d++) {
+        const delimiter = KP_CSV_CANDIDATE_DELIMITERS[d];
+        const parsed = parseCsvWithDelimiter(line, delimiter);
+        const cells = parsed[0] || [];
+        if (cells.length < 2) continue;
+
+        const colMap = {};
+        let roleCount = 0;
+        for (let k = 0; k < cells.length; k++) {
+          const role = identifyColumnRole(cells[k]);
+          if (role !== null && !Object.prototype.hasOwnProperty.call(colMap, role)) {
+            colMap[role] = k;
+            roleCount += 1;
+          }
+        }
+
+        if (!Object.prototype.hasOwnProperty.call(colMap, "keyword")) continue;
+
+        const rankKey = [roleCount, -index, -d];
+        if (best === null || compareHeaderRank(rankKey, best.rank) > 0) {
+          best = {
+            rank: rankKey,
+            headerIndex: index,
+            delimiter: delimiter,
+            columnMap: colMap
+          };
+        }
+      }
+    }
+
+    if (best === null) {
+      throw new Error(
+        "Unrecognized Google Keyword Planner CSV header. Make sure the file has a keyword column (Keyword / Kata kunci / Suchbegriff) delimited by comma (,), semicolon (;), or tab."
+      );
+    }
+
+    return best;
+  }
+
+  function parseKeywordPlannerCsv(text) {
+    const lines = String(text || "").split(/\r\n|\n|\r/);
+    if (!lines.length || !String(text || "").trim()) {
+      throw new Error("Google Keyword Planner CSV file is empty.");
+    }
+
+    const headerInfo = detectKpCsvHeader(lines, 50);
+    const remainingText = lines.slice(headerInfo.headerIndex + 1).join("\n");
+    const map = new Map();
+
+    if (!remainingText.trim()) {
+      return { map: map, delimiter: headerInfo.delimiter, columnMap: headerInfo.columnMap };
+    }
+
+    const idxKw = headerInfo.columnMap.keyword;
+    const idxVol = Object.prototype.hasOwnProperty.call(headerInfo.columnMap, "volume")
+      ? headerInfo.columnMap.volume
+      : null;
+    const idxCpcLow = Object.prototype.hasOwnProperty.call(headerInfo.columnMap, "cpc_low")
+      ? headerInfo.columnMap.cpc_low
+      : null;
+    const idxCpcHigh = Object.prototype.hasOwnProperty.call(headerInfo.columnMap, "cpc_high")
+      ? headerInfo.columnMap.cpc_high
+      : null;
+
+    const allRows = parseCsvWithDelimiter(remainingText, headerInfo.delimiter);
+    for (let i = 0; i < allRows.length; i++) {
+      const row = allRows[i];
+      if (!row || idxKw >= row.length) continue;
+
+      const key = normalizeKeyword(row[idxKw]);
+      if (!key) continue;
+
+      const volResult =
+        idxVol !== null && idxVol < row.length
+          ? parseKpVolume(row[idxVol])
+          : { realVolume: "", numericVolume: null };
+
+      let volText = volResult.realVolume;
+      let volNum = volResult.numericVolume;
+      let cpcLow = idxCpcLow !== null && idxCpcLow < row.length ? parseKpCpc(row[idxCpcLow]) : "";
+      let cpcHigh = idxCpcHigh !== null && idxCpcHigh < row.length ? parseKpCpc(row[idxCpcHigh]) : "";
+
+      const existing = map.get(key);
+      if (existing) {
+        if (!volText && existing.real_volume) {
+          volText = existing.real_volume;
+          volNum = existing.numeric_volume;
+        }
+        if (!cpcLow && existing.cpc_low) cpcLow = existing.cpc_low;
+        if (!cpcHigh && existing.cpc_high) cpcHigh = existing.cpc_high;
+      }
+
+      map.set(key, {
+        keyword: key,
+        real_volume: volText,
+        numeric_volume: volNum,
+        cpc_low: cpcLow,
+        cpc_high: cpcHigh,
+        has_data: Boolean(volText || cpcLow || cpcHigh)
+      });
+    }
+
+    return { map: map, delimiter: headerInfo.delimiter, columnMap: headerInfo.columnMap };
+  }
+
+  function decodeKpCsvBytes(buffer) {
+    const bytes = new Uint8Array(buffer);
+    if (bytes.length >= 2 && bytes[0] === 0xff && bytes[1] === 0xfe) {
+      return new TextDecoder("utf-16le").decode(bytes);
+    }
+    if (bytes.length >= 2 && bytes[0] === 0xfe && bytes[1] === 0xff) {
+      return new TextDecoder("utf-16be").decode(bytes);
+    }
+    if (bytes.length >= 3 && bytes[0] === 0xef && bytes[1] === 0xbb && bytes[2] === 0xbf) {
+      return new TextDecoder("utf-8").decode(bytes.subarray(3));
+    }
+
+    const checkLimit = Math.min(bytes.length, 200);
+    let hasNull = false;
+    let evenNulls = 0;
+    let oddNulls = 0;
+    for (let i = 0; i < checkLimit; i++) {
+      if (bytes[i] === 0) {
+        hasNull = true;
+        if (i % 2 === 0) evenNulls += 1;
+        else oddNulls += 1;
+      }
+    }
+    if (hasNull) {
+      try {
+        return new TextDecoder(evenNulls > oddNulls ? "utf-16be" : "utf-16le").decode(bytes);
+      } catch (_) {
+        // continue to fallback decoders
+      }
+    }
+
+    try {
+      return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+    } catch (_) {
+      try {
+        return new TextDecoder("windows-1252").decode(bytes);
+      } catch (_) {
+        return new TextDecoder("utf-8").decode(bytes);
+      }
+    }
+  }
+
+  function compareResultsDefault(a, b) {
+    if (b.priority_score !== a.priority_score) return b.priority_score - a.priority_score;
+    if (b.proxy_score !== a.proxy_score) return b.proxy_score - a.proxy_score;
+    if (b.frequency !== a.frequency) return b.frequency - a.frequency;
+    if (a.avg_position !== b.avg_position) return a.avg_position - b.avg_position;
+    return a.keyword < b.keyword ? -1 : a.keyword > b.keyword ? 1 : 0;
+  }
+
+  function mergeKeywordPlannerData(baseResults, kpMap) {
+    if (!baseResults || baseResults.length === 0) return [];
+
+    let maxRealVolume = 0.0;
+    if (kpMap && kpMap.size > 0) {
+      for (let i = 0; i < baseResults.length; i++) {
+        const key = normalizeKeyword(baseResults[i].keyword);
+        const kpEntry = kpMap.get(key);
+        if (kpEntry && kpEntry.has_data && kpEntry.numeric_volume !== null) {
+          if (kpEntry.numeric_volume > maxRealVolume) {
+            maxRealVolume = kpEntry.numeric_volume;
+          }
+        }
+      }
+    }
+
+    const merged = [];
+    for (let i = 0; i < baseResults.length; i++) {
+      const item = baseResults[i];
+      const key = normalizeKeyword(item.keyword);
+      const kpEntry = kpMap ? kpMap.get(key) : null;
+
+      let realVolume = "";
+      let cpcLow = "";
+      let cpcHigh = "";
+      let dataSource = DATA_SOURCE_PROXY;
+      let numericVolume = null;
+
+      if (kpEntry && kpEntry.has_data) {
+        realVolume = kpEntry.real_volume;
+        cpcLow = kpEntry.cpc_low;
+        cpcHigh = kpEntry.cpc_high;
+        dataSource = DATA_SOURCE_KP;
+        numericVolume = kpEntry.numeric_volume;
+      }
+
+      const baseScore =
+        numericVolume !== null
+          ? normalizeRealVolume(numericVolume, maxRealVolume)
+          : item.proxy_score;
+
+      const targetPage = resolveTargetPage(item.intent);
+      const priorityScore = calculatePriorityScore(baseScore, item.intent, item.keyword);
+
+      merged.push({
+        keyword: item.keyword,
+        intent: item.intent,
+        target_page: targetPage,
+        priority_score: priorityScore,
+        proxy_score: item.proxy_score,
+        frequency: item.frequency,
+        avg_position: item.avg_position,
+        seed_keywords: item.seed_keywords,
+        real_volume: realVolume,
+        numeric_volume: numericVolume,
+        cpc_low: cpcLow,
+        cpc_high: cpcHigh,
+        data_source: dataSource
+      });
+    }
+
+    merged.sort(compareResultsDefault);
+    return merged;
+  }
+
+  function aggregateKeywords(observations, kpMap) {
+    const accumulator = new Map();
+
+    for (let i = 0; i < observations.length; i++) {
+      const obs = observations[i];
+      if (!obs || typeof obs.keyword !== "string") continue;
+      const cleaned = normalizeKeyword(obs.keyword);
+      if (!cleaned) continue;
+
+      const validPosition = Math.max(1, parseInt(obs.position, 10) || 1);
+      const cleanSeed = String(obs.seedKeyword || "").trim().replace(/\s+/g, " ");
+
+      let entry = accumulator.get(cleaned);
+      if (!entry) {
+        entry = {
+          frequency: 0,
+          positionSum: 0,
+          seedList: [],
+          seenSeeds: new Set()
+        };
+        accumulator.set(cleaned, entry);
+      }
+
+      entry.frequency += 1;
+      entry.positionSum += validPosition;
+
+      if (cleanSeed) {
+        const seedKey = cleanSeed.toLowerCase();
+        if (!entry.seenSeeds.has(seedKey)) {
+          entry.seenSeeds.add(seedKey);
+          entry.seedList.push(cleanSeed);
+        }
+      }
+    }
+
+    if (accumulator.size === 0) return [];
+
+    let maxFrequency = 0;
+    accumulator.forEach(function (entry) {
+      if (entry.frequency > maxFrequency) maxFrequency = entry.frequency;
+    });
+
+    const initialResults = [];
+    accumulator.forEach(function (entry, keyword) {
+      const frequency = entry.frequency;
+      const avgPosition = roundDecimal(entry.positionSum / frequency, 2);
+      const intent = classifyIntent(keyword);
+      const targetPage = resolveTargetPage(intent);
+      const proxyScore = calculateProxyScore(frequency, maxFrequency, avgPosition, intent);
+
+      initialResults.push({
+        keyword: keyword,
+        intent: intent,
+        target_page: targetPage,
+        priority_score: 0.0,
+        proxy_score: proxyScore,
+        frequency: frequency,
+        avg_position: avgPosition,
+        seed_keywords: entry.seedList.slice()
+      });
+    });
+
+    return mergeKeywordPlannerData(initialResults, kpMap || null);
+  }
+
+  function parseJsonpResponse(data) {
+    if (!Array.isArray(data) || !Array.isArray(data[1])) {
+      return [];
+    }
+    const suggestions = [];
+    for (let i = 0; i < data[1].length; i++) {
+      const item = data[1][i];
+      let text = "";
+      if (Array.isArray(item) && typeof item[0] === "string") {
+        text = item[0];
+      } else if (typeof item === "string") {
+        text = item;
+      }
+      if (text.trim()) {
+        suggestions.push(text);
+      }
+    }
+    return suggestions;
+  }
+
+  function escapeCsvCell(value) {
+    const text = value === null || value === undefined ? "" : String(value);
+    if (/[",\r\n]/.test(text)) {
+      return '"' + text.replace(/"/g, '""') + '"';
+    }
+    return text;
+  }
+
+  function buildCsvContent(fullResults, trendsLink) {
+    const lines = [CSV_COLUMNS.join(",")];
+    for (let i = 0; i < fullResults.length; i++) {
+      const item = fullResults[i];
+      const cols = [
+        item.keyword,
+        item.intent,
+        item.proxy_score.toFixed(1),
+        String(item.frequency),
+        item.avg_position.toFixed(2),
+        item.seed_keywords.join("; "),
+        item.real_volume,
+        item.cpc_low,
+        item.cpc_high,
+        item.data_source,
+        item.target_page,
+        item.priority_score.toFixed(1),
+        i === 0 ? trendsLink : ""
+      ];
+      lines.push(cols.map(escapeCsvCell).join(","));
+    }
+    return lines.join("\r\n") + "\r\n";
+  }
+
+  function formatCompactCpc(item) {
+    if (item.cpc_low && item.cpc_high) {
+      return item.cpc_low + " – " + item.cpc_high;
+    }
+    if (item.cpc_low) return item.cpc_low;
+    if (item.cpc_high) return item.cpc_high;
+    return "";
+  }
+
+  function numericCpcValue(item) {
+    if (item.cpc_low) {
+      const n = Number(item.cpc_low);
+      if (Number.isFinite(n)) return n;
+    }
+    if (item.cpc_high) {
+      const n = Number(item.cpc_high);
+      if (Number.isFinite(n)) return n;
+    }
+    return null;
+  }
+
+  // ==========================================================================
+  // Live Google Suggest JSONP client (8s timeout, polite delay, max 4 parallel)
+  // ==========================================================================
+  let callbackCounter = 0;
+
+  function randomDelayMs() {
+    return MIN_DELAY_MS + Math.floor(Math.random() * (MAX_DELAY_MS - MIN_DELAY_MS + 1));
+  }
+
+  function cancellableSleep(ms, controller) {
+    return new Promise(function (resolve) {
+      if (controller.cancelled) {
+        resolve();
+        return;
+      }
+      const id = window.setTimeout(function () {
+        controller.cancelHandlers.delete(cancel);
+        resolve();
+      }, ms);
+      function cancel() {
+        window.clearTimeout(id);
+        controller.cancelHandlers.delete(cancel);
+        resolve();
+      }
+      controller.cancelHandlers.add(cancel);
+    });
+  }
+
+  function fetchSuggestionsJsonp(query, country, language, controller) {
+    return new Promise(function (resolve) {
+      if (controller.cancelled) {
+        resolve({ suggestions: [], error: null, cancelled: true });
+        return;
+      }
+
+      callbackCounter += 1;
+      const cbName =
+        "__gkSuggestCb_" +
+        controller.id +
+        "_" +
+        callbackCounter +
+        "_" +
+        Math.random().toString(36).slice(2, 7);
+
+      let finished = false;
+      let timerId = null;
+      const script = document.createElement("script");
+
+      function cleanupScriptAndTimer(deleteImmediately) {
+        if (timerId !== null) {
+          window.clearTimeout(timerId);
+          timerId = null;
+        }
+        controller.cancelHandlers.delete(cancel);
+        script.onload = null;
+        script.onerror = null;
+        if (script.parentNode) {
+          script.parentNode.removeChild(script);
+        }
+        if (deleteImmediately) {
+          try {
+            delete window[cbName];
+          } catch (_) {
+            window[cbName] = undefined;
+          }
+        } else {
+          // Keep a temporary noop callback in case a late response arrives, avoiding ReferenceError
+          window[cbName] = function () {};
+          window.setTimeout(function () {
+            try {
+              delete window[cbName];
+            } catch (_) {
+              window[cbName] = undefined;
+            }
+          }, 15000);
+        }
+      }
+
+      function finish(result, deleteImmediately) {
+        if (finished) return;
+        finished = true;
+        cleanupScriptAndTimer(deleteImmediately);
+        resolve(result);
+      }
+
+      function cancel() {
+        finish({ suggestions: [], error: null, cancelled: true }, false);
+      }
+
+      controller.cancelHandlers.add(cancel);
+
+      window[cbName] = function (data) {
+        const suggestions = parseJsonpResponse(data);
+        finish({ suggestions: suggestions, error: null, cancelled: false }, true);
+      };
+
+      script.onerror = function () {
+        finish({ suggestions: [], error: "Network error while loading suggestions.", cancelled: false }, false);
+      };
+
+      script.onload = function () {
+        if (!finished) {
+          finish(
+            { suggestions: [], error: "Google Suggest response did not invoke callback.", cancelled: false },
+            false
+          );
+        }
+      };
+
+      timerId = window.setTimeout(function () {
+        finish({ suggestions: [], error: "8-second request timeout exceeded.", cancelled: false }, false);
+      }, REQUEST_TIMEOUT_MS);
+
+      const url =
+        SUGGEST_ENDPOINT +
+        "?client=youtube" +
+        "&hl=" +
+        encodeURIComponent(language.toLowerCase()) +
+        "&gl=" +
+        encodeURIComponent(country.toLowerCase()) +
+        "&q=" +
+        encodeURIComponent(query) +
+        "&callback=" +
+        encodeURIComponent(cbName);
+
+      script.async = true;
+      script.src = url;
+      (document.head || document.documentElement).appendChild(script);
+    });
+  }
+
+  async function collectLiveSuggestions(queryList, country, language, controller, onProgress) {
+    const allObservations = [];
+    const total = queryList.length;
+    let succeeded = 0;
+    let failed = 0;
+    let completed = 0;
+    let active = 0;
+    const slotQueue = [];
+    const allTasks = [];
+
+    function waitForSlot() {
+      if (active < MAX_CONCURRENT || controller.cancelled) {
+        return Promise.resolve();
+      }
+      return new Promise(function (resolve) {
+        function release() {
+          controller.cancelHandlers.delete(release);
+          resolve();
+        }
+        slotQueue.push(release);
+        controller.cancelHandlers.add(release);
+      });
+    }
+
+    function notifyFreeSlot() {
+      if (slotQueue.length > 0 && active < MAX_CONCURRENT) {
+        const fn = slotQueue.shift();
+        if (fn) fn();
+      }
+    }
+
+    for (let i = 0; i < total; i++) {
+      if (controller.cancelled) break;
+
+      if (i > 0) {
+        await cancellableSleep(randomDelayMs(), controller);
+        if (controller.cancelled) break;
+      }
+
+      while (active >= MAX_CONCURRENT && !controller.cancelled) {
+        await waitForSlot();
+      }
+      if (controller.cancelled) break;
+
+      const queryItem = queryList[i];
+      active += 1;
+
+      const task = fetchSuggestionsJsonp(queryItem.query, country, language, controller).then(function (
+        resp
+      ) {
+        active -= 1;
+        notifyFreeSlot();
+
+        if (resp.cancelled) return;
+
+        completed += 1;
+        if (resp.error) {
+          failed += 1;
+        } else {
+          succeeded += 1;
+          for (let p = 0; p < resp.suggestions.length; p++) {
+            allObservations.push({
+              keyword: resp.suggestions[p],
+              seedKeyword: queryItem.seedKeyword,
+              position: p + 1
+            });
+          }
+        }
+
+        if (typeof onProgress === "function") {
+          onProgress({
+            completed: completed,
+            total: total,
+            succeeded: succeeded,
+            failed: failed,
+            rawTotal: allObservations.length
+          });
+        }
+      });
+
+      allTasks.push(task);
+    }
+
+    await Promise.all(allTasks);
+
+    return {
+      observations: allObservations,
+      stats: {
+        plannedTotal: total,
+        processedTotal: completed,
+        succeeded: succeeded,
+        failed: failed,
+        rawSuggestionsTotal: allObservations.length,
+        stoppedByUser: controller.cancelled
+      }
+    };
+  }
+
+  // ==========================================================================
+  // Page state & UI management
+  // ==========================================================================
+  if (typeof document === "undefined") {
+    return;
+  }
+
+  const el = {
+    form: document.getElementById("research-form"),
+    seedInput: document.getElementById("seed-input"),
+    countrySelect: document.getElementById("country-select"),
+    languageSelect: document.getElementById("language-select"),
+    rangeSelect: document.getElementById("range-select"),
+    alphabetCheckbox: document.getElementById("alphabet-checkbox"),
+    planInfo: document.getElementById("plan-info"),
+    btnResearch: document.getElementById("btn-research"),
+    btnStop: document.getElementById("btn-stop"),
+    formMessage: document.getElementById("form-message"),
+    progressPanel: document.getElementById("progress-panel"),
+    progressStatus: document.getElementById("progress-status"),
+    progressCounter: document.getElementById("progress-counter"),
+    progressBarAria: document.getElementById("progress-bar-aria"),
+    progressFill: document.getElementById("progress-fill"),
+    statSucceeded: document.getElementById("stat-succeeded"),
+    statFailed: document.getElementById("stat-failed"),
+    statRaw: document.getElementById("stat-raw"),
+    kpInput: document.getElementById("kp-input"),
+    btnClearKp: document.getElementById("btn-clear-kp"),
+    kpStatus: document.getElementById("kp-status"),
+    resultsSection: document.getElementById("results-section"),
+    trendsTitle: document.getElementById("trends-title"),
+    trendsLink: document.getElementById("trends-link"),
+    trendsTerms: document.getElementById("trends-terms"),
+    btnDownloadCsv: document.getElementById("btn-download-csv"),
+    downloadInfo: document.getElementById("download-info"),
+    summaryGrid: document.getElementById("summary-grid"),
+    intentFilterBar: document.getElementById("intent-filter-bar"),
+    tableSearchInput: document.getElementById("table-search-input"),
+    sessionInfo: document.getElementById("session-info"),
+    rowInfo: document.getElementById("row-info"),
+    resultsTable: document.getElementById("results-table"),
+    resultsTbody: document.getElementById("results-tbody"),
+    rowLimitInfo: document.getElementById("row-limit-info"),
+    btnShowAll: document.getElementById("btn-show-all")
+  };
+
+  const state = {
+    isRunning: false,
+    activeController: null,
+    sessionId: 0,
+    lastObservations: [],
+    fullResults: [],
+    lastStats: null,
+    sessionMeta: null,
+    kpData: null,
+    kpMeta: null,
+    intentFilter: "all",
+    tableSearch: "",
+    sortColumn: "priority_score",
+    sortDirection: "desc",
+    showAll: false
+  };
+
+  function showFormMessage(text, type) {
+    if (!text) {
+      el.formMessage.textContent = "";
+      el.formMessage.className = "form-message hidden";
+      return;
+    }
+    el.formMessage.textContent = text;
+    el.formMessage.className = "form-message " + (type || "info");
+  }
+
+  function updatePlanInfo() {
+    const seedList = parseSeedKeywords(el.seedInput.value);
+    if (seedList.length === 0) {
+      el.planInfo.textContent = "Enter a seed keyword to see the expansion query count.";
+      return;
+    }
+    const language = el.languageSelect.value;
+    const noAlphabet = !el.alphabetCheckbox.checked;
+    const queryList = buildQueryList(seedList, language, noAlphabet);
+    const primaryLang = primaryLanguageCode(language);
+    const years = buildYearTriggers();
+
+    const parts = [];
+    if (!noAlphabet) parts.push("a–z alphabet");
+    if (primaryLang === "de" || primaryLang === "en") {
+      parts.push(primaryLang + " intent triggers");
+    }
+    parts.push("years " + years[0] + "/" + years[1]);
+    if (primaryLang === "de") parts.push("de seasons");
+
+    const seedWord = seedList.length === 1 ? "seed" : "seeds";
+    const queryWord = queryList.length === 1 ? "query" : "queries";
+    el.planInfo.textContent =
+      "Planned: " +
+      queryList.length +
+      " " +
+      queryWord +
+      " (" +
+      seedList.length +
+      " " +
+      seedWord +
+      "; " +
+      parts.join(", ") +
+      ").";
+  }
+
+  function setRunningState(running) {
+    state.isRunning = running;
+    el.btnResearch.disabled = running;
+    el.btnStop.disabled = !running;
+    el.seedInput.disabled = running;
+    el.countrySelect.disabled = running;
+    el.languageSelect.disabled = running;
+    el.alphabetCheckbox.disabled = running;
+  }
+
+  function updateProgress(data, statusText) {
+    el.progressPanel.classList.remove("hidden");
+    const percent = data.total > 0 ? Math.round((data.completed / data.total) * 100) : 0;
+    el.progressStatus.textContent = statusText;
+    el.progressCounter.textContent =
+      data.completed + " / " + data.total + " queries (" + percent + "%)";
+    el.progressFill.style.width = percent + "%";
+    el.progressBarAria.setAttribute("aria-valuenow", String(percent));
+    el.statSucceeded.textContent = String(data.succeeded);
+    el.statFailed.textContent = String(data.failed);
+    el.statRaw.textContent = String(data.rawTotal);
+  }
+
+  function delimiterLabel(d) {
+    if (d === "\t") return "tab";
+    if (d === ";") return "semicolon";
+    return "comma";
+  }
+
+  function updateKpStatus(errorMessage) {
+    if (errorMessage) {
+      el.kpStatus.textContent = errorMessage;
+      el.kpStatus.className = "kp-status error";
+      el.btnClearKp.classList.add("hidden");
+      return;
+    }
+
+    if (!state.kpData || !state.kpMeta) {
+      el.kpStatus.textContent = "";
+      el.kpStatus.className = "kp-status neutral hidden";
+      el.btnClearKp.classList.add("hidden");
+      return;
+    }
+
+    el.btnClearKp.classList.remove("hidden");
+    let text =
+      "Loaded file: " +
+      state.kpMeta.fileName +
+      " (" +
+      state.kpMeta.entryCount +
+      " keywords read, " +
+      delimiterLabel(state.kpMeta.delimiter) +
+      "-delimited).";
+
+    if (state.fullResults.length > 0) {
+      let matched = 0;
+      for (let i = 0; i < state.fullResults.length; i++) {
+        if (state.fullResults[i].data_source === DATA_SOURCE_KP) matched += 1;
+      }
+      const percent = ((matched / state.fullResults.length) * 100).toFixed(1);
+      text +=
+        " Matched real data: " +
+        matched +
+        " of " +
+        state.fullResults.length +
+        " researched keywords (" +
+        percent +
+        "%).";
+    } else {
+      text += " Data will be merged automatically once research finishes.";
+    }
+
+    el.kpStatus.textContent = text;
+    el.kpStatus.className = "kp-status ok";
+  }
+
+  function buildActiveTrendsLink() {
+    if (!state.fullResults.length || !state.sessionMeta) return "";
+    const top5 = state.fullResults.slice(0, MAX_TRENDS_KEYWORDS).map(function (item) {
+      return item.keyword;
+    });
+    return buildTrendsLink(
+      top5,
+      state.sessionMeta.country,
+      state.sessionMeta.range,
+      MAX_TRENDS_KEYWORDS
+    );
+  }
+
+  function renderTrendsAndExport() {
+    const total = state.fullResults.length;
+    const link = buildActiveTrendsLink();
+    const top5 = state.fullResults.slice(0, MAX_TRENDS_KEYWORDS).map(function (item) {
+      return item.keyword;
+    });
+
+    if (link && state.sessionMeta) {
+      el.trendsTitle.textContent =
+        "Google Trends (" +
+        state.sessionMeta.country +
+        ", range " +
+        state.sessionMeta.range +
+        ", top " +
+        top5.length +
+        ")";
+      el.trendsLink.href = link;
+      el.trendsLink.classList.remove("hidden");
+      el.trendsTerms.textContent = "Compared keywords: " + top5.join(", ");
+    } else {
+      el.trendsTitle.textContent = "Google Trends";
+      el.trendsLink.href = "#";
+      el.trendsLink.classList.add("hidden");
+      el.trendsTerms.textContent = "No keywords available to compare yet.";
+    }
+
+    el.btnDownloadCsv.disabled = total === 0;
+    el.downloadInfo.textContent =
+      total > 0
+        ? "Exports " + total + " unique keywords with the Trends link on the first row."
+        : "No data available to download yet.";
+  }
+
+  function countByIntent() {
+    const counts = {
+      transactional: 0,
+      local: 0,
+      consideration: 0,
+      informational: 0,
+      general: 0
+    };
+    for (let i = 0; i < state.fullResults.length; i++) {
+      const k = state.fullResults[i].intent;
+      if (Object.prototype.hasOwnProperty.call(counts, k)) {
+        counts[k] += 1;
+      }
+    }
+    return counts;
+  }
+
+  function renderSummaryAndFilters() {
+    const total = state.fullResults.length;
+    const byIntent = countByIntent();
+    let kpMatched = 0;
+    for (let i = 0; i < total; i++) {
+      if (state.fullResults[i].data_source === DATA_SOURCE_KP) kpMatched += 1;
+    }
+
+    el.summaryGrid.textContent = "";
+
+    const totalCard = document.createElement("button");
+    totalCard.type = "button";
+    totalCard.className =
+      "stat-card clickable" + (state.intentFilter === "all" ? " active" : "");
+    totalCard.setAttribute("data-intent", "all");
+
+    const lTotal = document.createElement("div");
+    lTotal.className = "stat-label";
+    lTotal.textContent = "Total unique";
+    const vTotal = document.createElement("div");
+    vTotal.className = "stat-value";
+    vTotal.textContent = String(total);
+    const sTotal = document.createElement("div");
+    sTotal.className = "stat-sub";
+    sTotal.textContent =
+      kpMatched > 0
+        ? kpMatched + " matched with KP data"
+        : "All using proxy score";
+    totalCard.appendChild(lTotal);
+    totalCard.appendChild(vTotal);
+    totalCard.appendChild(sTotal);
+    el.summaryGrid.appendChild(totalCard);
+
+    for (let i = 0; i < INTENT_ORDER.length; i++) {
+      const cls = INTENT_ORDER[i];
+      const count = byIntent[cls];
+      const pct = total > 0 ? ((count / total) * 100).toFixed(1) : "0.0";
+
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className =
+        "stat-card clickable" + (state.intentFilter === cls ? " active" : "");
+      card.setAttribute("data-intent", cls);
+
+      const lbl = document.createElement("div");
+      lbl.className = "stat-label";
+      lbl.textContent = INTENT_LABELS[cls];
+
+      const val = document.createElement("div");
+      val.className = "stat-value";
+      val.textContent = String(count);
+
+      const sub = document.createElement("div");
+      sub.className = "stat-sub";
+      sub.textContent = pct + "% · " + resolveTargetPage(cls);
+
+      card.appendChild(lbl);
+      card.appendChild(val);
+      card.appendChild(sub);
+      el.summaryGrid.appendChild(card);
+    }
+
+    el.intentFilterBar.textContent = "";
+    const filterList = ["all"].concat(INTENT_ORDER);
+    for (let i = 0; i < filterList.length; i++) {
+      const code = filterList[i];
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "filter-pill" + (state.intentFilter === code ? " active" : "");
+      btn.setAttribute("data-intent", code);
+      const label = code === "all" ? "All" : INTENT_LABELS[code];
+      const count = code === "all" ? total : byIntent[code];
+      btn.textContent = label + " (" + count + ")";
+      el.intentFilterBar.appendChild(btn);
+    }
+  }
+
+  function sortList(list) {
+    const copy = list.slice();
+    const col = state.sortColumn;
+    const dir = state.sortDirection === "asc" ? 1 : -1;
+
+    copy.sort(function (a, b) {
+      let diff = 0;
+
+      if (col === "priority_score") {
+        diff = a.priority_score - b.priority_score;
+      } else if (col === "proxy_score") {
+        diff = a.proxy_score - b.proxy_score;
+      } else if (col === "frequency") {
+        diff = a.frequency - b.frequency;
+      } else if (col === "intent") {
+        diff = INTENT_ORDER.indexOf(a.intent) - INTENT_ORDER.indexOf(b.intent);
+      } else if (col === "keyword") {
+        diff = a.keyword.localeCompare(b.keyword);
+      } else if (col === "target_page") {
+        diff = a.target_page.localeCompare(b.target_page);
+      } else if (col === "real_volume") {
+        const va = a.numeric_volume;
+        const vb = b.numeric_volume;
+        if (va === null && vb === null) return compareResultsDefault(a, b);
+        if (va === null) return 1;
+        if (vb === null) return -1;
+        diff = va - vb;
+      } else if (col === "cpc") {
+        const ca = numericCpcValue(a);
+        const cb = numericCpcValue(b);
+        if (ca === null && cb === null) return compareResultsDefault(a, b);
+        if (ca === null) return 1;
+        if (cb === null) return -1;
+        diff = ca - cb;
+      }
+
+      if (diff !== 0) return diff * dir;
+      return compareResultsDefault(a, b);
+    });
+
+    return copy;
+  }
+
+  function updateSortHeaders() {
+    const allTh = el.resultsTable.querySelectorAll("thead th[data-col]");
+    for (let i = 0; i < allTh.length; i++) {
+      const th = allTh[i];
+      const col = th.getAttribute("data-col");
+      const indicator = th.querySelector(".sort-indicator");
+      if (col === state.sortColumn) {
+        th.setAttribute("aria-sort", state.sortDirection === "asc" ? "ascending" : "descending");
+        if (indicator) indicator.textContent = state.sortDirection === "asc" ? "↑" : "↓";
+      } else {
+        th.setAttribute("aria-sort", "none");
+        if (indicator) indicator.textContent = "↕";
+      }
+    }
+  }
+
+  function renderTable() {
+    updateSortHeaders();
+
+    const searchTerm = state.tableSearch.trim().toLowerCase();
+    const filtered = [];
+    for (let i = 0; i < state.fullResults.length; i++) {
+      const item = state.fullResults[i];
+      if (state.intentFilter !== "all" && item.intent !== state.intentFilter) {
+        continue;
+      }
+      if (searchTerm && item.keyword.indexOf(searchTerm) === -1) {
+        continue;
+      }
+      filtered.push(item);
+    }
+
+    const sorted = sortList(filtered);
+    const totalFiltered = sorted.length;
+    const limit = state.showAll ? totalFiltered : Math.min(INITIAL_DISPLAY_LIMIT, totalFiltered);
+
+    if (state.sessionMeta) {
+      const runStatus =
+        state.lastStats && state.lastStats.stoppedByUser
+          ? "partial (stopped by user)"
+          : "completed";
+      el.sessionInfo.textContent =
+        "Country: " +
+        state.sessionMeta.country +
+        " · Language: " +
+        state.sessionMeta.language +
+        " · Status: " +
+        runStatus;
+    }
+
+    el.rowInfo.textContent =
+      "Showing " +
+      limit +
+      " of " +
+      totalFiltered +
+      " rows" +
+      (totalFiltered !== state.fullResults.length
+        ? " (total unique: " + state.fullResults.length + ")"
+        : "");
+
+    el.resultsTbody.textContent = "";
+
+    if (totalFiltered === 0) {
+      const tr = document.createElement("tr");
+      const td = document.createElement("td");
+      td.colSpan = 8;
+      td.className = "empty-state";
+      td.textContent =
+        state.fullResults.length === 0
+          ? "No keyword suggestions were collected."
+          : "No keywords match the active filter.";
+      tr.appendChild(td);
+      el.resultsTbody.appendChild(tr);
+    } else {
+      const frag = document.createDocumentFragment();
+      for (let i = 0; i < limit; i++) {
+        const item = sorted[i];
+        const tr = document.createElement("tr");
+
+        const tdPrio = document.createElement("td");
+        tdPrio.className = "num";
+        const strongPrio = document.createElement("strong");
+        strongPrio.textContent = item.priority_score.toFixed(1);
+        tdPrio.appendChild(strongPrio);
+
+        const tdProxy = document.createElement("td");
+        tdProxy.className = "num";
+        tdProxy.textContent = item.proxy_score.toFixed(1);
+
+        const tdIntent = document.createElement("td");
+        const badge = document.createElement("span");
+        badge.className = "intent-badge intent-" + item.intent;
+        badge.textContent = INTENT_LABELS[item.intent] || item.intent;
+        tdIntent.appendChild(badge);
+
+        const tdKw = document.createElement("td");
+        tdKw.className = "kw-cell";
+        tdKw.textContent = item.keyword;
+
+        const tdFreq = document.createElement("td");
+        tdFreq.className = "num";
+        tdFreq.textContent = String(item.frequency);
+
+        const tdTarget = document.createElement("td");
+        tdTarget.className = "target-cell";
+        tdTarget.textContent = item.target_page;
+
+        const tdVol = document.createElement("td");
+        tdVol.className = "num";
+        if (item.real_volume) {
+          tdVol.textContent = item.real_volume;
+        } else {
+          const dashVol = document.createElement("span");
+          dashVol.className = "muted-dash";
+          dashVol.textContent = "—";
+          tdVol.appendChild(dashVol);
+        }
+
+        const tdCpc = document.createElement("td");
+        tdCpc.className = "num";
+        const cpcText = formatCompactCpc(item);
+        if (cpcText) {
+          tdCpc.textContent = cpcText;
+        } else {
+          const dashCpc = document.createElement("span");
+          dashCpc.className = "muted-dash";
+          dashCpc.textContent = "—";
+          tdCpc.appendChild(dashCpc);
+        }
+
+        tr.appendChild(tdPrio);
+        tr.appendChild(tdProxy);
+        tr.appendChild(tdIntent);
+        tr.appendChild(tdKw);
+        tr.appendChild(tdFreq);
+        tr.appendChild(tdTarget);
+        tr.appendChild(tdVol);
+        tr.appendChild(tdCpc);
+        frag.appendChild(tr);
+      }
+      el.resultsTbody.appendChild(frag);
+    }
+
+    if (totalFiltered > INITIAL_DISPLAY_LIMIT) {
+      el.btnShowAll.classList.remove("hidden");
+      if (state.showAll) {
+        el.rowLimitInfo.textContent = "Showing all " + totalFiltered + " rows.";
+        el.btnShowAll.textContent = "Collapse to " + INITIAL_DISPLAY_LIMIT + " rows";
+      } else {
+        el.rowLimitInfo.textContent =
+          "Display limited to the first " +
+          INITIAL_DISPLAY_LIMIT +
+          " rows. CSV export always includes all unique keywords.";
+        el.btnShowAll.textContent = "Show all (" + totalFiltered + " rows)";
+      }
+    } else {
+      el.btnShowAll.classList.add("hidden");
+      el.rowLimitInfo.textContent = "";
+    }
+  }
+
+  function renderAllResults() {
+    el.resultsSection.classList.remove("hidden");
+    renderTrendsAndExport();
+    renderSummaryAndFilters();
+    renderTable();
+    updateKpStatus(null);
+  }
+
+  function reprocessResultsWithKp() {
+    if (state.lastObservations.length === 0) {
+      updateKpStatus(null);
+      return;
+    }
+    state.fullResults = aggregateKeywords(state.lastObservations, state.kpData);
+    renderAllResults();
+  }
+
+  // ==========================================================================
+  // User interaction event listeners
+  // ==========================================================================
+  const exampleButtons = document.querySelectorAll(".chip-btn[data-seed]");
+  for (let i = 0; i < exampleButtons.length; i++) {
+    exampleButtons[i].addEventListener("click", function () {
+      if (state.isRunning) return;
+      el.seedInput.value = this.getAttribute("data-seed") || "";
+      showFormMessage("", "");
+      updatePlanInfo();
+      el.seedInput.focus();
+    });
+  }
+
+  el.seedInput.addEventListener("input", function () {
+    showFormMessage("", "");
+    updatePlanInfo();
+  });
+
+  el.countrySelect.addEventListener("change", function () {
+    const country = el.countrySelect.value;
+    const defaultLang = COUNTRY_DEFAULT_LANGUAGE[country] || "de";
+    el.languageSelect.value = defaultLang;
+    updatePlanInfo();
+  });
+
+  el.languageSelect.addEventListener("change", updatePlanInfo);
+  el.alphabetCheckbox.addEventListener("change", updatePlanInfo);
+
+  el.rangeSelect.addEventListener("change", function () {
+    if (state.sessionMeta && state.fullResults.length > 0) {
+      state.sessionMeta.range = el.rangeSelect.value;
+      renderTrendsAndExport();
+    }
+  });
+
+  el.form.addEventListener("submit", async function (evt) {
+    evt.preventDefault();
+    if (state.isRunning) return;
+
+    const seedList = parseSeedKeywords(el.seedInput.value);
+    if (seedList.length === 0) {
+      showFormMessage("Enter at least one seed keyword first.", "error");
+      el.seedInput.focus();
+      return;
+    }
+
+    showFormMessage("", "");
+
+    const country = el.countrySelect.value;
+    const language = el.languageSelect.value;
+    const range = el.rangeSelect.value;
+    const noAlphabet = !el.alphabetCheckbox.checked;
+    const queryList = buildQueryList(seedList, language, noAlphabet);
+
+    state.sessionId += 1;
+    const controller = {
+      id: state.sessionId,
+      cancelled: false,
+      cancelHandlers: new Set()
+    };
+    state.activeController = controller;
+    state.intentFilter = "all";
+    state.tableSearch = "";
+    el.tableSearchInput.value = "";
+    state.sortColumn = "priority_score";
+    state.sortDirection = "desc";
+    state.showAll = false;
+
+    setRunningState(true);
+    updateProgress(
+      { completed: 0, total: queryList.length, succeeded: 0, failed: 0, rawTotal: 0 },
+      "Fetching suggestions from Google Suggest..."
+    );
+
+    const collected = await collectLiveSuggestions(
+      queryList,
+      country,
+      language,
+      controller,
+      function (prog) {
+        updateProgress(prog, "Fetching suggestions from Google Suggest...");
+      }
+    );
+
+    setRunningState(false);
+    state.activeController = null;
+    state.lastObservations = collected.observations;
+    state.lastStats = collected.stats;
+    state.sessionMeta = {
+      seeds: seedList,
+      country: country,
+      language: language,
+      range: range
+    };
+
+    const st = collected.stats;
+    const finalText = st.stoppedByUser
+      ? "Stopped by user. Showing partial results collected so far."
+      : st.failed > 0 && st.succeeded === 0
+      ? "All requests failed or timed out. Check your internet connection or try again shortly."
+      : st.failed > 0
+      ? "Finished with some failed or timed-out requests."
+      : "Research complete.";
+
+    updateProgress(
+      {
+        completed: st.processedTotal,
+        total: st.plannedTotal,
+        succeeded: st.succeeded,
+        failed: st.failed,
+        rawTotal: st.rawSuggestionsTotal
+      },
+      finalText
+    );
+
+    state.fullResults = aggregateKeywords(state.lastObservations, state.kpData);
+    renderAllResults();
+  });
+
+  el.btnStop.addEventListener("click", function () {
+    const c = state.activeController;
+    if (!c || c.cancelled) return;
+    c.cancelled = true;
+    el.btnStop.disabled = true;
+    el.progressStatus.textContent = "Stopping...";
+    const handlers = Array.from(c.cancelHandlers);
+    for (let i = 0; i < handlers.length; i++) {
+      try {
+        handlers[i]();
+      } catch (_) {
+        // ignore cancellation errors
+      }
+    }
+  });
+
+  el.kpInput.addEventListener("change", async function () {
+    const file = el.kpInput.files && el.kpInput.files[0];
+    if (!file) return;
+
+    try {
+      const buffer = await file.arrayBuffer();
+      const text = decodeKpCsvBytes(buffer);
+      const parsed = parseKeywordPlannerCsv(text);
+      state.kpData = parsed.map;
+      state.kpMeta = {
+        fileName: file.name,
+        entryCount: parsed.map.size,
+        delimiter: parsed.delimiter
+      };
+      reprocessResultsWithKp();
+    } catch (err) {
+      state.kpData = null;
+      state.kpMeta = null;
+      el.kpInput.value = "";
+      updateKpStatus(
+        "Failed to read Keyword Planner CSV: " + (err && err.message ? err.message : String(err))
+      );
+      if (state.lastObservations.length > 0) {
+        state.fullResults = aggregateKeywords(state.lastObservations, null);
+        renderTrendsAndExport();
+        renderSummaryAndFilters();
+        renderTable();
+      }
+    }
+  });
+
+  el.btnClearKp.addEventListener("click", function () {
+    state.kpData = null;
+    state.kpMeta = null;
+    el.kpInput.value = "";
+    reprocessResultsWithKp();
+  });
+
+  function setIntentFilter(newIntent) {
+    if (state.intentFilter === newIntent && newIntent !== "all") {
+      state.intentFilter = "all";
+    } else {
+      state.intentFilter = newIntent;
+    }
+    state.showAll = false;
+    renderSummaryAndFilters();
+    renderTable();
+  }
+
+  el.summaryGrid.addEventListener("click", function (evt) {
+    const btn = evt.target.closest("button[data-intent]");
+    if (!btn) return;
+    setIntentFilter(btn.getAttribute("data-intent") || "all");
+  });
+
+  el.intentFilterBar.addEventListener("click", function (evt) {
+    const btn = evt.target.closest("button[data-intent]");
+    if (!btn) return;
+    const intent = btn.getAttribute("data-intent") || "all";
+    state.intentFilter = intent;
+    state.showAll = false;
+    renderSummaryAndFilters();
+    renderTable();
+  });
+
+  el.tableSearchInput.addEventListener("input", function () {
+    state.tableSearch = el.tableSearchInput.value;
+    state.showAll = false;
+    renderTable();
+  });
+
+  el.resultsTable.querySelector("thead").addEventListener("click", function (evt) {
+    const btn = evt.target.closest("button[data-sort]");
+    if (!btn) return;
+    const col = btn.getAttribute("data-sort");
+    if (!col) return;
+
+    if (state.sortColumn === col) {
+      state.sortDirection = state.sortDirection === "desc" ? "asc" : "desc";
+    } else {
+      state.sortColumn = col;
+      state.sortDirection =
+        col === "keyword" || col === "target_page" || col === "intent"
+          ? "asc"
+          : "desc";
+    }
+    renderTable();
+  });
+
+  el.btnShowAll.addEventListener("click", function () {
+    state.showAll = !state.showAll;
+    renderTable();
+  });
+
+  el.btnDownloadCsv.addEventListener("click", function () {
+    if (!state.fullResults.length) return;
+    const trendsLink = buildActiveTrendsLink();
+    const csvContent = buildCsvContent(state.fullResults, trendsLink);
+    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const country = state.sessionMeta ? state.sessionMeta.country.toLowerCase() : "de";
+    const dateStr = new Date().toISOString().slice(0, 10);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "keyword-research-" + country + "-" + dateStr + ".csv";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    window.setTimeout(function () {
+      URL.revokeObjectURL(url);
+    }, 1000);
+  });
+
+  updatePlanInfo();
+})();
+</script>
 </body>
 </html>
